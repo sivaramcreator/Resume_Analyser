@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lector. | Classic Resume Analyser</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fdfcf8;
+            --text-color: #1a1a1a;
+            --border-color: #e7e5e4;
+            --accent-color: #1a1a1a;
+            --card-bg: #ffffff;
+            --rating-rgb: rgb(184, 134, 11); 
+        }
+
+        .dark-mode {
+            --bg-color: #121212;
+            --text-color: #e5e5e5;
+            --border-color: #27272a;
+            --accent-color: #fde68a;
+            --card-bg: #18181b;
+            --rating-rgb: rgb(218, 165, 32);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            transition: background-color 0.5s ease, color 0.5s ease;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .font-sans {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .classic-border {
+            border-color: var(--border-color);
+        }
+
+        .classic-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+        }
+
+        .rating-color {
+            color: var(--rating-rgb);
+        }
+        .rating-stroke {
+            stroke: var(--rating-rgb);
+        }
+
+        .progress-ring-circle {
+            transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        .hidden-element {
+            display: none !important;
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #logo-box:hover svg {
+            transform: scale(1.1) rotate(-5deg);
+        }
+        #logo-box svg {
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <!-- Navigation -->
+    <nav class="border-b sticky top-0 z-50 backdrop-blur-md classic-border transition-colors duration-500">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div id="logo-box" class="w-12 h-12 flex items-center justify-center rounded-full border-2 border-stone-900 bg-transparent text-stone-900 transition-all duration-500 dark:border-amber-200 dark:text-amber-200">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <path d="m9 15 2 2 4-4"/>
+                    </svg>
+                </div>
+                <div class="flex flex-col leading-none">
+                    <h1 class="text-2xl font-bold tracking-tight italic" style="font-family: 'Playfair Display', serif;">Analyser</h1>
+                    <span class="text-[9px] uppercase tracking-[0.3em] font-sans opacity-60">Intelligence Bureau</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <button class="hidden md:block text-xs uppercase tracking-widest opacity-70 hover:opacity-100 transition-opacity font-sans">Methodology</button>
+                <button id="theme-toggle" class="p-2 rounded-full bg-stone-100 text-stone-600 transition-all duration-300 hover:scale-110">
+                    <svg id="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+                    <svg id="sun-icon" class="hidden-element" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-6 py-16">
+        <section class="text-center mb-16">
+            <h2 class="text-5xl md:text-7xl font-medium mb-8 leading-tight">
+                Refine your professional <br />
+                <span class="italic font-light">narrative.</span>
+            </h2>
+            <p class="max-w-2xl mx-auto font-sans text-lg opacity-80 leading-relaxed font-light">
+                Directly upload your document for institutional-grade parsing and structural assessment.
+            </p>
+        </section>
+
+        <!-- Document Upload Section -->
+        <div class="max-w-2xl mx-auto mb-16 space-y-8">
+            <div id="drop-zone" class="relative group border-2 border-dashed rounded-lg p-20 transition-all duration-300 flex flex-col items-center justify-center classic-border hover:border-stone-500 cursor-pointer">
+                <input type="file" id="file-input" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" accept=".pdf" />
+                <div id="upload-icon-container" class="mb-4 p-5 rounded-full bg-stone-50 text-stone-600 transition-colors duration-500">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <h3 id="file-name-display" class="text-2xl font-medium mb-1 tracking-tight">Select Resume PDF</h3>
+                <p class="font-sans text-xs opacity-60 uppercase tracking-[0.2em]">Bureau Standard Assessment</p>
+            </div>
+
+            <button id="analyze-btn" class="w-full py-5 bg-stone-900 text-white dark:bg-amber-200 dark:text-stone-900 uppercase tracking-[0.4em] text-xs font-bold rounded shadow-xl hover:opacity-90 active:scale-[0.98] transition-all">
+                Commence Analysis
+            </button>
+        </div>
+
+        <!-- Loading State -->
+        <div id="loader" class="hidden-element flex flex-col items-center py-12">
+            <div class="w-16 h-16 border-2 border-stone-200 border-t-stone-900 rounded-full animate-spin mb-8"></div>
+            <p class="italic text-2xl font-light animate-pulse">Scanning syntax and structure...</p>
+        </div>
+
+        <!-- Results View -->
+        <div id="results-container" class="hidden-element space-y-8 fade-in-up">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Score Card -->
+                <div class="p-10 rounded-lg classic-card flex flex-col items-center justify-center text-center">
+                    <span class="font-sans text-xs uppercase tracking-[0.3em] mb-8 opacity-60">Bureau Rating</span>
+                    <div class="relative flex items-center justify-center mb-8">
+                        <svg class="w-48 h-48">
+                            <circle cx="96" cy="96" r="88" stroke="currentColor" stroke-width="2" fill="transparent" class="opacity-10" />
+                            <circle id="progress-circle" cx="96" cy="96" r="88" stroke="currentColor" stroke-width="4" fill="transparent" stroke-dasharray="553" stroke-dashoffset="553" class="progress-ring-circle rating-stroke" />
+                        </svg>
+                        <div class="absolute flex flex-col items-center">
+                            <span id="score-text" class="text-7xl font-bold tracking-tighter rating-color leading-none">0</span>
+                            <span class="text-[10px] uppercase tracking-[0.3em] opacity-40 mt-1">of 100</span>
+                        </div>
+                    </div>
+                    <p id="integrity-text" class="italic opacity-90 text-2xl font-light leading-relaxed" style="font-family: 'Playfair Display', serif;"></p>
+                </div>
+
+                <!-- Critique Section -->
+                <div class="col-span-1 md:col-span-2 p-10 rounded-lg classic-card">
+                    <h4 class="text-2xl font-medium mb-8 border-b classic-border pb-6 flex items-center gap-4">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+                        Institutional Critique
+                    </h4>
+                    
+                    <div id="ats-details" class="font-sans text-sm opacity-80 space-y-6 whitespace-pre-line leading-relaxed overflow-y-auto max-h-[400px] pr-4">
+                        Analysis details will appear here after document processing.
+                    </div>
+
+                    <!-- Bureau Suggestions (Score < 60) -->
+                    <div id="low-score-suggestions" class="hidden-element mt-10 p-8 bg-stone-50 dark:bg-zinc-900 border border-stone-200 dark:border-zinc-800 rounded-lg">
+                        <h5 class="text-xs uppercase tracking-[0.2em] font-bold text-stone-900 dark:text-amber-200 mb-4 flex items-center gap-3">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                            Immediate Remediation Required
+                        </h5>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="space-y-3">
+                                <p class="text-[11px] font-bold uppercase tracking-wider opacity-60">Technical Debt</p>
+                                <p class="text-xs italic leading-relaxed">Headers are non-standard. Switch to a standard single-column layout to ensure parser compliance.</p>
+                            </div>
+                            <div class="space-y-3">
+                                <p class="text-[11px] font-bold uppercase tracking-wider opacity-60">Contextual Gaps</p>
+                                <p class="text-xs italic leading-relaxed">Missing quantitative metrics. Integrate percentages or currency values to demonstrate impact.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="mt-20 border-t classic-border py-16 opacity-60">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8 text-[10px] uppercase tracking-[0.4em] font-sans">
+            <p>© 2026 Lector Intelligence Bureau</p>
+            <div class="flex gap-10">
+                <a href="#" class="hover:text-stone-900 dark:hover:text-white transition-colors">Archive</a>
+                <a href="#" class="hover:text-stone-900 dark:hover:text-white transition-colors">Protocols</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('theme-toggle');
+        const moonIcon = document.getElementById('moon-icon');
+        const sunIcon = document.getElementById('sun-icon');
+        const fileInput = document.getElementById('file-input');
+        const analyzeBtn = document.getElementById('analyze-btn');
+        const loader = document.getElementById('loader');
+        const results = document.getElementById('results-container');
+        const fileNameDisplay = document.getElementById('file-name-display');
+        const progressCircle = document.getElementById('progress-circle');
+        const scoreText = document.getElementById('score-text');
+        const atsDetails = document.getElementById('ats-details');
+        const lowScoreBox = document.getElementById('low-score-suggestions');
+        const integrityText = document.getElementById('integrity-text');
+
+        let selectedFile = null;
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            moonIcon.classList.toggle('hidden-element', isDark);
+            sunIcon.classList.toggle('hidden-element', !isDark);
+            themeToggle.className = isDark 
+                ? 'p-2 rounded-full bg-zinc-800 text-amber-200 transition-all duration-300 hover:scale-110' 
+                : 'p-2 rounded-full bg-stone-100 text-stone-600 transition-all duration-300 hover:scale-110';
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                selectedFile = file;
+                fileNameDisplay.textContent = file.name;
+            }
+        });
+
+        analyzeBtn.addEventListener('click', async () => {
+            if (!selectedFile) return alert("A document must be provided for assessment.");
+
+            results.classList.add('hidden-element');
+            loader.classList.remove('hidden-element');
+            analyzeBtn.disabled = true;
+            analyzeBtn.textContent = "Processing Document...";
+
+            const formData = new FormData();
+            formData.append("resume", selectedFile);
+            // Default JD as per backend requirement (even if JD field is removed from UI)
+            formData.append("job_description", "General corporate standard for high-level professional roles.");
+
+            try {
+                // Connecting to Python Backend at localhost:8080/analyze
+                const response = await fetch('http://localhost:8080/analyze', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) throw new Error("The bureau could not parse the document.");
+
+                const data = await response.json();
+                displayResults(data);
+            } catch (err) {
+                console.error(err);
+                alert("Communication error with the server. Ensure your Flask backend is running on port 8080.");
+            } finally {
+                loader.classList.add('hidden-element');
+                analyzeBtn.disabled = false;
+                analyzeBtn.textContent = "Commence Analysis";
+            }
+        });
+
+        function displayResults(data) {
+            results.classList.remove('hidden-element');
+            
+            // Logic to extract match score from the LLM text output
+            const match = data.ats_result.match(/(\d+)%/);
+            const score = match ? parseInt(match[1]) : 0;
+            
+            scoreText.textContent = score;
+            const circumference = 553; // 2 * PI * 88
+            const offset = circumference - (score / 100) * circumference;
+            
+            setTimeout(() => {
+                progressCircle.style.strokeDashoffset = offset;
+            }, 100);
+
+            // Conditional Integrity Descriptions
+            if (score < 60) {
+                integrityText.textContent = "Structural vulnerabilities detected.";
+                lowScoreBox.classList.remove('hidden-element');
+            } else if (score < 85) {
+                integrityText.textContent = "Adequate structural integrity.";
+                lowScoreBox.classList.add('hidden-element');
+            } else {
+                integrityText.textContent = score === 100 ? "Flawless structural integrity." : "Superior structural integrity.";
+                lowScoreBox.classList.add('hidden-element');
+            }
+
+            // Populate the critique text area
+            atsDetails.innerHTML = `
+                <div class="space-y-6">
+                    <div class="p-4 bg-stone-50 dark:bg-zinc-900 border-l-4 border-stone-800 dark:border-amber-200">
+                        <p class="text-[10px] uppercase tracking-[0.2em] font-bold mb-2">Bureau Assessment</p>
+                        <div class="text-base italic leading-relaxed opacity-90">${data.ats_result}</div>
+                    </div>
+                    <div class="opacity-60 text-xs tracking-tight">
+                        <p class="font-bold uppercase mb-2">Extracted Profile Data</p>
+                        <p>${data.parsed_resume.substring(0, 500)}...</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Drag and Drop support
+        const dropZone = document.getElementById('drop-zone');
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('border-stone-900', 'bg-stone-50', 'dark:bg-zinc-800');
+        });
+        dropZone.addEventListener('dragleave', () => {
+            dropZone.classList.remove('border-stone-900', 'bg-stone-50', 'dark:bg-zinc-800');
+        });
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('border-stone-900', 'bg-stone-50', 'dark:bg-zinc-800');
+            const file = e.dataTransfer.files[0];
+            if (file && file.type === "application/pdf") {
+                selectedFile = file;
+                fileNameDisplay.textContent = file.name;
+            } else {
+                alert("Only PDF documents are accepted.");
+            }
+        });
+    </script>
+</body>
+</html>
